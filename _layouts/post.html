@@ -1,0 +1,66 @@
+---
+layout: default
+---
+{% assign sdata = nil %}
+{% if page.series %}
+  {% assign sdata = site.data.series | where: "id", page.series | first %}
+  {% assign series_posts = site.posts | where: "series", page.series | sort: "order" %}
+  {% assign found = false %}
+  {% assign last_post = nil %}
+  {% assign prev_post = nil %}
+  {% assign next_post = nil %}
+  {% for p in series_posts %}
+    {% if found and next_post == nil %}{% assign next_post = p %}{% endif %}
+    {% if p.url == page.url %}{% assign found = true %}{% assign prev_post = last_post %}{% endif %}
+    {% assign last_post = p %}
+  {% endfor %}
+  {% assign part_info = nil %}
+  {% for pt in sdata.parts %}{% if pt.num == page.part %}{% assign part_info = pt %}{% endif %}{% endfor %}
+{% endif %}
+
+<article class="post">
+  <header class="post-header">
+    {% if sdata %}
+    <p class="post-kicker">
+      <a href="{{ '/series/' | append: sdata.id | append: '/' | relative_url }}">{{ sdata.title }}</a>
+      {% if part_info %}<span aria-hidden="true">›</span> Part {{ part_info.num }}. {{ part_info.title }}{% endif %}
+    </p>
+    {% endif %}
+    <h1 class="post-title">{{ page.title }}</h1>
+    {% if page.description %}<p class="post-lead">{{ page.description }}</p>{% endif %}
+    <p class="post-meta">
+      <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
+      {% assign chars = content | strip_html | size %}
+      <span aria-hidden="true">·</span> 읽는 데 약 {{ chars | divided_by: 700 | plus: 1 }}분
+      {% if page.series and page.order %}<span aria-hidden="true">·</span> 시리즈 {{ page.order }}번째 글{% endif %}
+    </p>
+    {% if page.tags and page.tags.size > 0 %}
+    <ul class="tag-list">
+      {% for t in page.tags %}<li>#{{ t }}</li>{% endfor %}
+    </ul>
+    {% endif %}
+  </header>
+
+  {% if page.toc %}
+  <details class="toc" id="toc" hidden>
+    <summary>이 글의 목차</summary>
+    <nav aria-label="목차"><ol id="toc-list"></ol></nav>
+  </details>
+  {% endif %}
+
+  <div class="post-content">
+    {{ content }}
+  </div>
+
+  {% if sdata %}
+  <nav class="series-nav" aria-label="시리즈 이전/다음 글">
+    {% if prev_post %}
+      <a class="series-prev" href="{{ prev_post.url | relative_url }}"><span>← 이전 글</span>{{ prev_post.title }}</a>
+    {% else %}<span></span>{% endif %}
+    {% if next_post %}
+      <a class="series-next" href="{{ next_post.url | relative_url }}"><span>다음 글 →</span>{{ next_post.title }}</a>
+    {% else %}<span></span>{% endif %}
+  </nav>
+  <p class="series-all"><a href="{{ '/series/' | append: sdata.id | append: '/' | relative_url }}">‘{{ sdata.title }}’ 전체 목차 보기</a></p>
+  {% endif %}
+</article>

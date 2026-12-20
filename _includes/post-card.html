@@ -1,0 +1,11 @@
+<li class="post-card">
+  <a class="post-card-title" href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a>
+  {% if include.post.description %}<p class="post-card-desc">{{ include.post.description }}</p>{% endif %}
+  <p class="post-card-meta">
+    {% if include.post.series %}
+      {% assign _s = site.data.series | where: "id", include.post.series | first %}
+      <span class="badge">{{ _s.short | default: _s.title }}</span>
+    {% endif %}
+    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y.%m.%d" }}</time>
+  </p>
+</li>

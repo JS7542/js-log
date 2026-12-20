@@ -1,0 +1,40 @@
+# js-log 블로그 설정 (GitHub Pages / Jekyll)
+title: js-log
+tagline: 클라우드 공부와 프로젝트 기록
+description: >-
+  클라우드 교육과정에서 배운 내용과 CENTUM 팀 프로젝트(보안 설계·팀장 회고)를
+  정리하는 기술 블로그.
+lang: ko
+timezone: Asia/Seoul
+author: JS7542
+
+# 프로젝트 사이트 주소: https://js7542.github.io/js-log/
+# (저장소 이름을 바꾸거나 사용자 도메인으로 옮기면 baseurl 만 고치면 된다)
+url: "https://js7542.github.io"
+baseurl: "/js-log"
+
+permalink: /posts/:title/
+paginate_path: ""
+
+markdown: kramdown
+highlighter: rouge
+kramdown:
+  input: GFM
+  syntax_highlighter: rouge
+  hard_wrap: false
+
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post
+      toc: true
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - node_modules
+  - .github

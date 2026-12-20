@@ -1,0 +1,21 @@
+---
+layout: default
+title: 전체 글
+description: js-log 의 모든 글
+permalink: /archive/
+---
+<section class="page">
+  <header class="page-header">
+    <h1>전체 글</h1>
+    <p class="muted">총 {{ site.posts.size }}편</p>
+  </header>
+  {% for s in site.data.series %}
+    {% assign sp = site.posts | where: "series", s.id | sort: "order" %}
+    {% if sp.size > 0 %}
+    <h2 class="section-title">{{ s.title }}</h2>
+    <ul class="post-list">
+      {% for post in sp %}{% include post-card.html post=post %}{% endfor %}
+    </ul>
+    {% endif %}
+  {% endfor %}
+</section>
