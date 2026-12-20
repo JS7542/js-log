@@ -18,12 +18,13 @@ layout: default
   {% for pt in sdata.parts %}{% if pt.num == page.part %}{% assign part_info = pt %}{% endif %}{% endfor %}
 {% endif %}
 
-<article class="post">
+<article class="post themed"{% if sdata %} style="{% include series-vars.html s=sdata %}"{% endif %}>
+  <div class="read-progress" aria-hidden="true"><span></span></div>
   <header class="post-header">
     {% if sdata %}
     <p class="post-kicker">
       <a href="{{ '/series/' | append: sdata.id | append: '/' | relative_url }}">{{ sdata.title }}</a>
-      {% if part_info %}<span aria-hidden="true">›</span> Part {{ part_info.num }}. {{ part_info.title }}{% endif %}
+      {% if part_info %}<span class="kicker-part">Part {{ part_info.num }}. {{ part_info.title }}</span>{% endif %}
     </p>
     {% endif %}
     <h1 class="post-title">{{ page.title }}</h1>
@@ -32,7 +33,7 @@ layout: default
       <time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: "%Y년 %-m월 %-d일" }}</time>
       {% assign chars = content | strip_html | size %}
       <span aria-hidden="true">·</span> 읽는 데 약 {{ chars | divided_by: 700 | plus: 1 }}분
-      {% if page.series and page.order %}<span aria-hidden="true">·</span> 시리즈 {{ page.order }}번째 글{% endif %}
+      {% if page.series and page.order %}<span aria-hidden="true">·</span> 시리즈 {{ page.order }} / {{ series_posts.size }}{% endif %}
     </p>
     {% if page.tags and page.tags.size > 0 %}
     <ul class="tag-list">
@@ -53,12 +54,18 @@ layout: default
   </div>
 
   {% if sdata %}
+  {% assign pct = page.order | times: 100 | divided_by: series_posts.size %}
+  <div class="series-meter" role="img" aria-label="시리즈 진행도 {{ page.order }} / {{ series_posts.size }}">
+    <span>{{ page.order }} / {{ series_posts.size }}</span>
+    <span class="track"><span class="fill" style="--pct: {{ pct }}%"></span></span>
+    <span>{{ pct }}%</span>
+  </div>
   <nav class="series-nav" aria-label="시리즈 이전/다음 글">
     {% if prev_post %}
-      <a class="series-prev" href="{{ prev_post.url | relative_url }}"><span>← 이전 글</span>{{ prev_post.title }}</a>
+      <a class="series-prev" href="{{ prev_post.url | relative_url }}"><span>← 이전 글</span><strong>{{ prev_post.title }}</strong></a>
     {% else %}<span></span>{% endif %}
     {% if next_post %}
-      <a class="series-next" href="{{ next_post.url | relative_url }}"><span>다음 글 →</span>{{ next_post.title }}</a>
+      <a class="series-next" href="{{ next_post.url | relative_url }}"><span>다음 글 →</span><strong>{{ next_post.title }}</strong></a>
     {% else %}<span></span>{% endif %}
   </nav>
   <p class="series-all"><a href="{{ '/series/' | append: sdata.id | append: '/' | relative_url }}">‘{{ sdata.title }}’ 전체 목차 보기</a></p>

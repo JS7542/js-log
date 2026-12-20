@@ -7,12 +7,15 @@ permalink: /archive/
 <section class="page">
   <header class="page-header">
     <h1>전체 글</h1>
-    <p class="muted">총 {{ site.posts.size }}편</p>
+    <p class="muted">총 {{ site.posts.size }}편. 시리즈별로 순서대로 모았다.</p>
   </header>
   {% for s in site.data.series %}
     {% assign sp = site.posts | where: "series", s.id | sort: "order" %}
     {% if sp.size > 0 %}
-    <h2 class="section-title">{{ s.title }}</h2>
+    <div class="section-head themed" style="{% include series-vars.html s=s %}">
+      <h2><span class="dot" aria-hidden="true"></span>{{ s.title }}</h2>
+      <span class="count">{{ sp.size }}편</span>
+    </div>
     <ul class="post-list">
       {% for post in sp %}{% include post-card.html post=post %}{% endfor %}
     </ul>

@@ -2,9 +2,13 @@
 #   series : 시리즈 id
 #   part   : 대주제 번호 (아래 parts 의 num)
 #   order  : 시리즈 안에서의 전체 순서 (이전/다음 글 계산에 사용)
+#   color / color_dark : 시리즈 대표색 (라이트 / 다크). 카드, 번호, 진행바에 쓴다.
+#                        글자 위에 올라가므로 라이트는 어두운 색, 다크는 밝은 색을 고른다.
 
 - id: centum-edu
   short: 교육과정
+  color: "#0f7a5c"
+  color_dark: "#5ad1a8"
   title: CENTUM 교육과정 총정리
   description: 7월부터 12월까지 클라우드 교육과정에서 배운 것을 네트워크, 리눅스, DB, 컨테이너, 쿠버네티스, Terraform, CI/CD, 모니터링, 보안까지 대주제·소주제로 나눠 정리했다.
   note: 수업 자료 파일 목록과 공식 문서를 바탕으로 정리
@@ -48,6 +52,8 @@
 
 - id: centum-project
   short: 프로젝트
+  color: "#c2410c"
+  color_dark: "#ff9d70"
   title: CENTUM 프로젝트 보안 설계와 팀장 회고
   description: K-POP 신인 아티스트 OTT·라이브 스트리밍 플랫폼 CENTUM에서 보안 설계를 맡고 팀장으로 일하며 내린 결정과 배운 점을 정리했다. WAF, QoE 전용 규칙, 로그 추적 설계까지 자세히 다룬다.
   note: 발표 자료와 실제 Terraform 코드를 바탕으로 정리

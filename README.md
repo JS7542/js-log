@@ -28,6 +28,14 @@ bundle exec jekyll serve
 
 Settings → Pages → Build and deployment → Source: Deploy from a branch → `main` / `/ (root)`.
 
+## 디자인
+
+- 모티프는 '비트'다. 높낮이가 다른 막대, 번호(01, 02…), 시리즈 색으로 리듬을 만든다.
+- 시리즈 대표색은 `_data/series.yml`의 `color`(라이트), `color_dark`(다크)로 바꾼다. 카드, 번호, 진행바가 이 색을 따른다.
+- 본문 폰트는 Pretendard(jsDelivr CDN)이고, 불러오지 못하면 시스템 폰트로 대체된다.
+- 라이트/다크는 브라우저 설정을 따른다. 움직임은 '동작 줄이기' 설정을 켜면 꺼진다.
+- 글 화면의 읽기 진행바, 목차 현재 위치, 표 감싸기, 코드 언어 표시는 `assets/js/site.js`가 처리한다.
+
 ## 글 작성 규칙
 
 - 개발 블로그식 '~다' 체로 쓴다.
