@@ -1,0 +1,22 @@
+---
+layout: default
+title: 시리즈
+description: 주제별로 묶은 연재 글 목록
+permalink: /series/
+---
+<section class="page">
+  <header class="page-header">
+    <h1>시리즈</h1>
+    <p class="muted">대주제(Part)와 소주제(글)로 나눠 묶었다. 순서대로 읽어도 되고 필요한 글만 골라 읽어도 된다.</p>
+  </header>
+  <div class="series-grid">
+    {% for s in site.data.series %}
+      {% assign sp = site.posts | where: "series", s.id %}
+      <a class="series-card" href="{{ '/series/' | append: s.id | append: '/' | relative_url }}">
+        <span class="badge">{{ sp.size }}편</span>
+        <strong>{{ s.title }}</strong>
+        <span>{{ s.description }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

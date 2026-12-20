@@ -1,0 +1,34 @@
+---
+layout: default
+title: 홈
+description: 클라우드 교육과정 정리와 CENTUM 프로젝트 회고를 적는 기술 블로그
+---
+<section class="hero">
+  <h1>js-log</h1>
+  <p class="hero-lead">{{ site.tagline }}</p>
+  <p class="muted">클라우드 교육과정에서 배운 것과 팀 프로젝트 CENTUM에서 보안 설계·팀장 역할을 맡으며 정리한 것들을 기록한다.</p>
+</section>
+
+<section>
+  <h2 class="section-title">시리즈</h2>
+  <div class="series-grid">
+    {% for s in site.data.series %}
+      {% assign sp = site.posts | where: "series", s.id %}
+      <a class="series-card" href="{{ '/series/' | append: s.id | append: '/' | relative_url }}">
+        <span class="badge">{{ sp.size }}편</span>
+        <strong>{{ s.title }}</strong>
+        <span>{{ s.description }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2 class="section-title">최근 글</h2>
+  <ul class="post-list">
+    {% for post in site.posts limit: 8 %}
+      {% include post-card.html post=post %}
+    {% endfor %}
+  </ul>
+  <p><a href="{{ '/archive/' | relative_url }}">전체 글 보기 →</a></p>
+</section>

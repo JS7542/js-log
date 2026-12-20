@@ -1,0 +1,33 @@
+---
+layout: default
+---
+{% assign sdata = site.data.series | where: "id", page.series_id | first %}
+{% assign series_posts = site.posts | where: "series", page.series_id | sort: "order" %}
+
+<section class="series-page">
+  <header class="page-header">
+    <p class="post-kicker">시리즈</p>
+    <h1>{{ sdata.title }}</h1>
+    <p class="post-lead">{{ sdata.description }}</p>
+    <p class="muted">총 {{ series_posts.size }}편{% if sdata.note %} · {{ sdata.note }}{% endif %}</p>
+  </header>
+
+  {{ content }}
+
+  {% for part in sdata.parts %}
+  <section class="part">
+    <h2><span class="part-no">Part {{ part.num }}</span> {{ part.title }}</h2>
+    {% if part.desc %}<p class="muted">{{ part.desc }}</p>{% endif %}
+    <ol class="part-list">
+      {% for p in series_posts %}
+        {% if p.part == part.num %}
+        <li>
+          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
+          {% if p.description %}<span class="muted"> — {{ p.description }}</span>{% endif %}
+        </li>
+        {% endif %}
+      {% endfor %}
+    </ol>
+  </section>
+  {% endfor %}
+</section>

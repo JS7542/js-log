@@ -1,0 +1,63 @@
+# 시리즈 정의: 글(front matter)의 series / part / order 값과 연결됩니다.
+#   series : 시리즈 id
+#   part   : 대주제 번호 (아래 parts 의 num)
+#   order  : 시리즈 안에서의 전체 순서 (이전/다음 글 계산에 사용)
+
+- id: centum-edu
+  short: 교육과정
+  title: CENTUM 교육과정 총정리
+  description: 7월부터 12월까지 클라우드 교육과정에서 배운 것을 네트워크, 리눅스, DB, 컨테이너, 쿠버네티스, Terraform, CI/CD, 모니터링, 보안까지 대주제·소주제로 나눠 정리했다.
+  note: 수업 자료 파일 목록과 공식 문서를 바탕으로 정리
+  parts:
+    - num: 0
+      title: "시작하기"
+      desc: "6개월 동안 무엇을 어떤 순서로 배웠는지 큰 그림부터 본다."
+    - num: 1
+      title: "클라우드 네트워크와 서버 기초"
+      desc: "VPC, 서브넷, NAT, EC2, EBS처럼 모든 실습의 바닥이 되는 내용."
+    - num: 2
+      title: "리눅스와 웹서버"
+      desc: "서버에 접속해서 파일·사용자·패키지를 다루고 Nginx를 올리는 과정."
+    - num: 3
+      title: "데이터베이스 MySQL"
+      desc: "테이블 설계부터 백업, 복제, InnoDB Cluster까지 이어지는 DB 파트."
+    - num: 4
+      title: "컨테이너와 Docker"
+      desc: "이미지·컨테이너 개념에서 Compose, Swarm까지 컨테이너 기본기."
+    - num: 5
+      title: "쿠버네티스와 EKS"
+      desc: "핵심 오브젝트, 배포 운영, EKS에서의 로드밸런서, 권한, 확장."
+    - num: 6
+      title: "Terraform 인프라 코드화"
+      desc: "콘솔 클릭 대신 코드로 인프라를 만들고 협업하는 방법."
+    - num: 7
+      title: "CI/CD 파이프라인"
+      desc: "GitLab으로 빌드·검사·배포를 자동화하고 안전한 자격 증명까지."
+    - num: 8
+      title: "Python과 서버리스 자동화"
+      desc: "Python 문법부터 boto3, FastAPI, Lambda로 이어지는 자동화 파트."
+    - num: 9
+      title: "모니터링과 관측성"
+      desc: "CloudWatch, X-Ray, CloudTrail, Athena, Prometheus, Grafana, Loki."
+    - num: 10
+      title: "보안·운영·비용"
+      desc: "IAM 정책, S3와 CLI, SSM, 그리고 FinOps까지 운영 마무리."
+    - num: 11
+      title: "마무리"
+      desc: "배운 것이 팀 프로젝트로 어떻게 이어졌는지 돌아본다."
+
+- id: centum-project
+  short: 프로젝트
+  title: CENTUM 프로젝트 보안 설계와 팀장 회고
+  description: K-POP 신인 아티스트 OTT·라이브 스트리밍 플랫폼 CENTUM에서 보안 설계를 맡고 팀장으로 일하며 내린 결정과 배운 점을 정리했다. WAF, QoE 전용 규칙, 로그 추적 설계까지 자세히 다룬다.
+  note: 발표 자료와 실제 Terraform 코드를 바탕으로 정리
+  parts:
+    - num: 1
+      title: "프로젝트 배경과 팀장의 결정"
+      desc: "CENTUM이 어떤 서비스였는지, 큰 기술 결정을 어떻게 내렸는지."
+    - num: 2
+      title: "보안 설계"
+      desc: "4계층 보안, IAM, 네트워크, WAF, QoE 전용 규칙, 로그 추적, 파이프라인 보안을 하나씩 정리한다."
+    - num: 3
+      title: "팀장 회고"
+      desc: "잘한 점과 부족한 점을 함께 적은 회고."
