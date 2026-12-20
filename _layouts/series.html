@@ -3,31 +3,45 @@ layout: default
 ---
 {% assign sdata = site.data.series | where: "id", page.series_id | first %}
 {% assign series_posts = site.posts | where: "series", page.series_id | sort: "order" %}
+{% assign first_post = series_posts | first %}
 
-<section class="series-page">
-  <header class="page-header">
-    <p class="post-kicker">시리즈</p>
+<section class="series-page themed" style="{% include series-vars.html s=sdata %}">
+  <header class="series-hero">
+    <p class="post-kicker"><a href="{{ '/series/' | relative_url }}">시리즈</a></p>
     <h1>{{ sdata.title }}</h1>
     <p class="post-lead">{{ sdata.description }}</p>
-    <p class="muted">총 {{ series_posts.size }}편{% if sdata.note %} · {{ sdata.note }}{% endif %}</p>
+    <ul class="stats">
+      <li><b>{{ series_posts.size }}</b>편</li>
+      <li><b>{{ sdata.parts.size }}</b>개 Part</li>
+    </ul>
+    {% if sdata.note %}<p class="muted series-note">{{ sdata.note }}</p>{% endif %}
+    {% if first_post %}<a class="btn" href="{{ first_post.url | relative_url }}">처음부터 읽기 <span aria-hidden="true">→</span></a>{% endif %}
   </header>
 
-  {{ content }}
+  <div class="series-intro">{{ content }}</div>
 
-  {% for part in sdata.parts %}
-  <section class="part">
-    <h2><span class="part-no">Part {{ part.num }}</span> {{ part.title }}</h2>
-    {% if part.desc %}<p class="muted">{{ part.desc }}</p>{% endif %}
-    <ol class="part-list">
-      {% for p in series_posts %}
-        {% if p.part == part.num %}
-        <li>
-          <a href="{{ p.url | relative_url }}">{{ p.title }}</a>
-          {% if p.description %}<span class="muted"> — {{ p.description }}</span>{% endif %}
-        </li>
-        {% endif %}
-      {% endfor %}
-    </ol>
-  </section>
-  {% endfor %}
+  <ol class="timeline">
+    {% for part in sdata.parts %}
+    <li class="part rise" style="--i: {{ forloop.index0 }}">
+      <span class="part-no" aria-hidden="true">{% if part.num < 10 %}0{% endif %}{{ part.num }}</span>
+      <h2><span class="visually-hidden">Part {{ part.num }}. </span>{{ part.title }}</h2>
+      {% if part.desc %}<p class="part-desc">{{ part.desc }}</p>{% endif %}
+      <ul class="part-posts">
+        {% for p in series_posts %}
+          {% if p.part == part.num %}
+          {% assign _min = p.content | strip_html | size | divided_by: 700 | plus: 1 %}
+          <li>
+            <a class="row" href="{{ p.url | relative_url }}">
+              <span class="row-no" aria-hidden="true">{% if p.order < 10 %}0{% endif %}{{ p.order }}</span>
+              <span class="row-title">{{ p.title }}</span>
+              <span class="row-time">{{ _min }}분</span>
+              {% if p.description %}<span class="row-desc">{{ p.description }}</span>{% endif %}
+            </a>
+          </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </li>
+    {% endfor %}
+  </ol>
 </section>

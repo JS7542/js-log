@@ -3,32 +3,42 @@ layout: default
 title: 홈
 description: 클라우드 교육과정 정리와 CENTUM 프로젝트 회고를 적는 기술 블로그
 ---
+{%- assign total_parts = 0 -%}
+{%- for s in site.data.series -%}{%- assign total_parts = total_parts | plus: s.parts.size -%}{%- endfor -%}
 <section class="hero">
-  <h1>js-log</h1>
-  <p class="hero-lead">{{ site.tagline }}</p>
-  <p class="muted">클라우드 교육과정에서 배운 것과 팀 프로젝트 CENTUM에서 보안 설계·팀장 역할을 맡으며 정리한 것들을 기록한다.</p>
+  <p class="eyebrow">{{ site.tagline }}</p>
+  <h1 class="hero-title">배운 건 풀어 쓰고,<br><span class="hl">만든 건 돌아본다.</span></h1>
+  <p class="hero-lead">클라우드 교육과정에서 배운 것과 팀 프로젝트 CENTUM에서 보안 설계·팀장 역할을 맡으며 정리한 것들을 기록한다. 글마다 한 가지 주제만 다룬다.</p>
+  <ul class="stats">
+    <li><b>{{ site.posts.size }}</b>편의 글</li>
+    <li><b>{{ site.data.series.size }}</b>개 시리즈</li>
+    <li><b>{{ total_parts }}</b>개 Part</li>
+  </ul>
+  {% include beat.html %}
 </section>
 
 <section>
-  <h2 class="section-title">시리즈</h2>
+  <div class="section-head"><h2>시리즈</h2><a class="more" href="{{ '/series/' | relative_url }}">전체 보기 →</a></div>
   <div class="series-grid">
     {% for s in site.data.series %}
-      {% assign sp = site.posts | where: "series", s.id %}
-      <a class="series-card" href="{{ '/series/' | append: s.id | append: '/' | relative_url }}">
-        <span class="badge">{{ sp.size }}편</span>
-        <strong>{{ s.title }}</strong>
-        <span>{{ s.description }}</span>
-      </a>
+      {% assign sp = site.posts | where: "series", s.id | sort: "order" %}
+      {% assign first_post = sp | first %}
+      <article class="series-card themed rise" style="{% include series-vars.html s=s %}; --i: {{ forloop.index0 | plus: 2 }}">
+        <span class="series-no" aria-hidden="true">0{{ forloop.index }}</span>
+        <p class="series-meta"><span class="badge">{{ sp.size }}편</span><span>{{ s.parts.size }}개 Part</span></p>
+        <h3><a href="{{ '/series/' | append: s.id | append: '/' | relative_url }}">{{ s.title }}</a></h3>
+        <p class="series-desc">{{ s.description }}</p>
+        {% if first_post %}<a class="series-cta" href="{{ first_post.url | relative_url }}">처음부터 읽기 <span aria-hidden="true">→</span></a>{% endif %}
+      </article>
     {% endfor %}
   </div>
 </section>
 
 <section>
-  <h2 class="section-title">최근 글</h2>
+  <div class="section-head"><h2>최근 글</h2><a class="more" href="{{ '/archive/' | relative_url }}">전체 글 보기 →</a></div>
   <ul class="post-list">
-    {% for post in site.posts limit: 8 %}
-      {% include post-card.html post=post %}
+    {% for post in site.posts limit: 6 %}
+      {% include post-card.html post=post i=forloop.index0 %}
     {% endfor %}
   </ul>
-  <p><a href="{{ '/archive/' | relative_url }}">전체 글 보기 →</a></p>
 </section>

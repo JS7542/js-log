@@ -1,6 +1,9 @@
 <header class="site-header">
   <div class="container header-inner">
-    <a class="site-title" href="{{ '/' | relative_url }}">js-log</a>
+    <a class="site-title" href="{{ '/' | relative_url }}" aria-label="js-log 홈">
+      <span class="logo-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span>js-log</span>
+    </a>
     <nav class="site-nav" aria-label="주요 메뉴">
       <a href="{{ '/' | relative_url }}"{% if page.url == '/' %} aria-current="page"{% endif %}>홈</a>
       <a href="{{ '/series/' | relative_url }}"{% if page.url contains '/series/' %} aria-current="page"{% endif %}>시리즈</a>

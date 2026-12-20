@@ -11,12 +11,15 @@ permalink: /series/
   </header>
   <div class="series-grid">
     {% for s in site.data.series %}
-      {% assign sp = site.posts | where: "series", s.id %}
-      <a class="series-card" href="{{ '/series/' | append: s.id | append: '/' | relative_url }}">
-        <span class="badge">{{ sp.size }}편</span>
-        <strong>{{ s.title }}</strong>
-        <span>{{ s.description }}</span>
-      </a>
+      {% assign sp = site.posts | where: "series", s.id | sort: "order" %}
+      {% assign first_post = sp | first %}
+      <article class="series-card themed rise" style="{% include series-vars.html s=s %}; --i: {{ forloop.index0 }}">
+        <span class="series-no" aria-hidden="true">0{{ forloop.index }}</span>
+        <p class="series-meta"><span class="badge">{{ sp.size }}편</span><span>{{ s.parts.size }}개 Part</span></p>
+        <h3><a href="{{ '/series/' | append: s.id | append: '/' | relative_url }}">{{ s.title }}</a></h3>
+        <p class="series-desc">{{ s.description }}</p>
+        {% if first_post %}<a class="series-cta" href="{{ first_post.url | relative_url }}">처음부터 읽기 <span aria-hidden="true">→</span></a>{% endif %}
+      </article>
     {% endfor %}
   </div>
 </section>

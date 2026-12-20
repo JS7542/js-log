@@ -1,11 +1,16 @@
-<li class="post-card">
-  <a class="post-card-title" href="{{ include.post.url | relative_url }}">{{ include.post.title }}</a>
-  {% if include.post.description %}<p class="post-card-desc">{{ include.post.description }}</p>{% endif %}
-  <p class="post-card-meta">
-    {% if include.post.series %}
-      {% assign _s = site.data.series | where: "id", include.post.series | first %}
-      <span class="badge">{{ _s.short | default: _s.title }}</span>
-    {% endif %}
-    <time datetime="{{ include.post.date | date_to_xmlschema }}">{{ include.post.date | date: "%Y.%m.%d" }}</time>
-  </p>
+{%- assign _p = include.post -%}
+{%- assign _s = site.data.series | where: "id", _p.series | first -%}
+{%- assign _min = _p.content | strip_html | size | divided_by: 700 | plus: 1 -%}
+<li class="post-card themed rise" style="{% include series-vars.html s=_s %}; --i: {{ include.i | default: 0 }}">
+  <span class="post-card-no" aria-hidden="true">{% if _p.order %}{% if _p.order < 10 %}0{% endif %}{{ _p.order }}{% else %}·{% endif %}</span>
+  <div class="post-card-body">
+    <a class="post-card-title" href="{{ _p.url | relative_url }}">{{ _p.title }}</a>
+    {% if _p.description %}<p class="post-card-desc">{{ _p.description }}</p>{% endif %}
+    <p class="post-card-meta">
+      {% if _s %}<span class="badge">{{ _s.short | default: _s.title }}</span>{% endif %}
+      <time datetime="{{ _p.date | date_to_xmlschema }}">{{ _p.date | date: "%Y.%m.%d" }}</time>
+      <span>읽는 데 약 {{ _min }}분</span>
+    </p>
+  </div>
+  <span class="post-card-arrow" aria-hidden="true">→</span>
 </li>
