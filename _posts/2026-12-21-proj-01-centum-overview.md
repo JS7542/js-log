@@ -74,7 +74,7 @@ flowchart LR
 
 - **서울 리전 단일 VPC, 3개 AZ.** 서브넷은 Public, Private App, Private DB로 나눴다. 앱은 Private EKS에서 돌고, 외부 호출은 NAT Gateway를 지난다. DB 서브넷에는 인터넷으로 나가는 기본 경로를 두지 않았다.
 - **시청 경로**: 정적 웹은 S3와 CloudFront, API는 WAF 검사 후 VPC Origin을 거쳐 내부 ALB로 간다. **공개 ALB는 두지 않았다.**
-- **송출 경로**: OBS의 RTMPS는 TCP라 CloudFront를 지날 수 없다. 그래서 전용 Public NLB로 받는다. 즉 외부 진입점이 두 곳이다(HTTP 경로와 송출 경로). 이 점이 보안 설계에서 중요한 전제가 된다. NLB에는 WAF를 붙일 수 없어서 송출 키 해시 검증과 같은 키 중복 송출 거부(409)로 보완했다고 발표 부록에 적혀 있다.
+- **송출 경로**: OBS의 RTMPS는 TCP라 CloudFront를 지날 수 없다. 그래서 전용 Public NLB로 받는다. 즉 외부 진입점이 두 곳이다(HTTP 경로와 송출 경로). 이 점이 보안 설계에서 중요한 전제가 된다. NLB에는 WAF를 붙일 수 없어서 송출 키 검증과 중복 송출 거부 같은 별도 통제를 뒀다.
 - **미디어 처리**: 녹화본은 EFS에 임시 저장한 뒤 S3로 옮기고, 이벤트로 MediaConvert를 호출하는 비동기 구조다. 시간이 걸리는 처리를 사용자 요청 경로에서 분리했다.
 - **공통 운영**: Terraform, 자체 호스팅 GitLab, Argo CD, 모니터링, 보안.
 

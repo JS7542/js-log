@@ -69,7 +69,7 @@ EKS에서는 **Kyverno**가 배포되는 이미지의 KMS 서명을 확인한다
 | PROD | 승인 + **Release Gate**가 QA 기록과 Digest를 대조. STAGE와 같은 Digest여야 함 |
 
 - GitOps 기록이 바뀌면 Argo CD가 이를 pull해서 EKS에 반영한다. 클러스터에 접근하는 쓰기 자격을 CI가 들고 있을 필요가 없다.
-- 실제 차단 사례: **QA 기록이 없는 Digest는 PROD 승격에서 차단**됐다(Job #21085).
+- 실제 차단 사례: **QA 기록이 없는 Digest는 PROD 승격에서 차단**됐다. 실제 차단 기록이 남아 있다.
 - "승인 ≠ 완료"를 명시했다. 승인 후에도 권한 확인, 봇 병합, Argo 동기화, Smoke Test까지 확인한 뒤에야 끝으로 본다. 실제 기록에서 PROD는 STAGE와 같은 Digest로 HTTP 200을 확인했다.
 - 프런트엔드는 빌드 산출물의 sha256을 대조한 뒤 비공개 S3에 올려 CloudFront로 제공하고, HTML 캐시만 무효화한다. 인프라는 Maintainer가 main에서 수동 실행하면 **같은 커밋으로 Plan을 다시 만들어 지문을 대조**하고, Guard를 통과한 변경만 `terraform apply`로 반영한다.
 
