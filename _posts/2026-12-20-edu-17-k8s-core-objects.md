@@ -8,11 +8,11 @@ date: 2026-12-20 12:18:00 +0900
 tags: [Kubernetes, 쿠버네티스, Pod, Deployment, Service, kubectl]
 ---
 
-쿠버네티스는 8월 25일 `deployment기본형식.txt`와 `deployment.pdf`로 시작했다. 중간 평가(9월 1일)에서는 직접 쓴 매니페스트(`std20-test-app.yaml`)로 앱을 올렸고, 9월 11일 `쿠버네티스_EKS.pdf`에서 AWS 관리형인 EKS로 넘어갔다. 10월에는 `Kubernetes_Operations_Deployment_Study_Guide_2026.pdf`로 운영 관점까지 정리했다. 이 글은 구조와 기본 오브젝트를 다룬다.
+쿠버네티스는 8월 25일 `deployment기본형식.txt`와 `deployment.pdf`로 시작했다. 중간 평가(9월 1일)에서는 직접 쓴 매니페스트(`std20-test-app.yaml`)로 앱을 올렸고, 9월 11일 `쿠버네티스_EKS.pdf`에서 AWS 관리형인 EKS로 넘어갔다. 10월에는 `Kubernetes_Operations_Deployment_Study_Guide_2026.pdf`로 운영 관점까지 정리했다. 이 글은 그중 구조와 기본 오브젝트만 다룬다.
 
-## 배경: 선언하고 맞춘다
+## 선언하고 맞추는 시스템
 
-쿠버네티스는 구글이 내부에서 쓰던 Borg, Omega의 경험을 바탕으로 만든 오픈소스다. 구글 엔지니어들이 쓴 "Borg, Omega, and Kubernetes"(ACM Queue, 2016)는 그 핵심을 이렇게 요약한다. 사용자는 **원하는 상태**를 선언하고, 여러 **컨트롤러**가 각자 맡은 대상의 실제 상태를 관찰해 원하는 상태와 다르면 맞추는 동작을 반복한다(조정 루프, reconciliation loop). 앞 글의 Swarm과 같은 생각이지만, 쿠버네티스는 이 컨트롤러를 확장할 수 있게 설계해서 생태계가 훨씬 크다.
+쿠버네티스는 구글이 내부에서 쓰던 Borg, Omega의 경험을 바탕으로 만든 오픈소스다. 구글 엔지니어들이 쓴 "Borg, Omega, and Kubernetes"(ACM Queue, 2016)가 요약한 핵심은 이렇다. 사용자는 원하는 상태를 선언하고, 여러 컨트롤러가 각자 맡은 대상의 실제 상태를 관찰해서 원하는 상태와 다르면 맞추는 동작을 반복한다(조정 루프, reconciliation loop). 앞 글의 Swarm과 같은 생각인데, 쿠버네티스는 이 컨트롤러를 확장할 수 있게 설계해서 생태계가 훨씬 크다.
 
 ## 클러스터 구조
 
@@ -48,7 +48,7 @@ flowchart TB
 
 EKS를 쓰면 컨트롤 플레인(API 서버, etcd 등)은 AWS가 여러 AZ에 걸쳐 운영하고, 사용자는 워커 노드와 그 위의 워크로드만 관리한다.
 
-## 매니페스트 구조
+## 매니페스트의 뼈대
 
 모든 오브젝트는 YAML 매니페스트로 선언한다. 기본 뼈대는 네 부분이다.
 
@@ -65,18 +65,17 @@ spec:                      # 원하는 상태
 # status: 실제 상태 (쿠버네티스가 채움)
 ```
 
-필드가 기억나지 않으면 `kubectl explain deployment.spec.strategy`처럼 확인한다.
+필드가 기억나지 않으면 `kubectl explain deployment.spec.strategy`처럼 바로 확인한다.
 
 ## 핵심 오브젝트
 
 ### Pod
 
-Pod는 배포의 최소 단위로, 컨테이너 하나 이상과 네트워크(IP 하나)·볼륨을 공유하는 묶음이다. 같은 Pod의 컨테이너끼리는 `localhost`로 통신한다. Pod는 **언제든 사라지고 새로 만들어지는 대상**이다. IP도 바뀐다. 그래서 Pod를 직접 만들지 않고 Deployment로 관리한다.
+Pod는 배포의 최소 단위로, 컨테이너 하나 이상이 네트워크(IP 하나)와 볼륨을 공유하는 묶음이다. 같은 Pod의 컨테이너끼리는 `localhost`로 통신한다. Pod는 언제든 사라지고 새로 만들어지는 대상이고 IP도 바뀐다. 그래서 Pod를 직접 만들지 않고 Deployment로 관리한다.
 
 ### ReplicaSet과 Deployment
 
-- **ReplicaSet**: 라벨이 맞는 Pod를 지정한 개수만큼 유지한다.
-- **Deployment**: ReplicaSet을 관리하면서 버전 교체(롤링 업데이트)와 롤백을 맡는다. 이미지를 바꾸면 새 ReplicaSet을 만들고 Pod를 점진적으로 옮긴다.
+ReplicaSet은 라벨이 맞는 Pod를 지정한 개수만큼 유지한다. Deployment는 ReplicaSet을 관리하면서 버전 교체(롤링 업데이트)와 롤백을 맡는다. 이미지를 바꾸면 새 ReplicaSet을 만들고 Pod를 점진적으로 옮긴다.
 
 ```text
 Deployment (board-api)
@@ -88,7 +87,7 @@ Deployment (board-api)
 
 ### Service
 
-Pod IP는 계속 바뀌므로, 고정된 이름과 IP로 Pod 묶음에 접근하게 해 주는 게 Service다. Service는 **라벨 셀렉터**로 대상 Pod를 고른다.
+Pod IP는 계속 바뀌니, 고정된 이름과 IP로 Pod 묶음에 접근하게 해 주는 게 Service다. Service는 라벨 셀렉터로 대상 Pod를 고른다.
 
 | 타입 | 접근 범위 | 쓰는 곳 |
 |---|---|---|
@@ -96,13 +95,11 @@ Pod IP는 계속 바뀌므로, 고정된 이름과 IP로 Pod 묶음에 접근하
 | `NodePort` | 각 노드 IP의 고정 포트(기본 30000-32767) | 테스트, 외부 LB 연결 |
 | `LoadBalancer` | 클라우드 로드 밸런서 생성 | 외부 공개 (EKS에서는 NLB 등) |
 
-클러스터 안에서는 `board-api.board.svc.cluster.local`(줄여서 같은 네임스페이스에서는 `board-api`)이라는 DNS 이름으로 접근한다. Compose의 서비스 이름 통신과 같은 역할이다.
+클러스터 안에서는 `board-api.board.svc.cluster.local`(같은 네임스페이스에서는 줄여서 `board-api`)이라는 DNS 이름으로 접근한다. Compose의 서비스 이름 통신과 같은 역할이다.
 
 ### Namespace, ConfigMap, Secret
 
-- **Namespace**: 클러스터 안의 논리적 구역. 팀이나 서비스별로 리소스를 나누고 권한·자원 할당량을 따로 건다.
-- **ConfigMap**: 설정 값을 이미지와 분리한다. 환경 변수나 파일로 Pod에 넣는다.
-- **Secret**: 비밀번호, 토큰 같은 민감한 값. 기본은 **base64 인코딩일 뿐 암호화가 아니다.** etcd 암호화(EKS는 KMS 봉투 암호화)와 RBAC으로 접근을 제한해야 하고, 실무에서는 외부 비밀 저장소와 연동하는 경우가 많다. CENTUM 프로젝트에서는 Secrets Manager에 두고 External Secrets로 쿠버네티스 Secret에 옮기는 방식을 썼다.
+Namespace는 클러스터 안의 논리적 구역이다. 팀이나 서비스별로 리소스를 나누고 권한과 자원 할당량을 따로 건다. ConfigMap은 설정 값을 이미지와 분리해서 환경 변수나 파일로 Pod에 넣는다. Secret은 비밀번호나 토큰 같은 민감한 값을 담는데, 기본은 base64 인코딩일 뿐 암호화가 아니다. etcd 암호화(EKS는 KMS 봉투 암호화)와 RBAC으로 접근을 제한해야 하고, 실무에서는 외부 비밀 저장소와 연동하는 경우가 많다. CENTUM 프로젝트에서는 Secrets Manager에 값을 두고 External Secrets로 쿠버네티스 Secret에 옮기는 방식을 썼다.
 
 ## 전체 예시
 
@@ -154,7 +151,7 @@ spec:
       targetPort: 8000
 ```
 
-Deployment의 `selector`, Pod 템플릿의 `labels`, Service의 `selector`가 같은 라벨(`app: board-api`)로 이어져 있다는 점이 핵심이다. 하나라도 어긋나면 Deployment가 생성되지 않거나 Service가 Pod를 찾지 못한다.
+Deployment의 `selector`, Pod 템플릿의 `labels`, Service의 `selector`가 같은 라벨(`app: board-api`)로 이어져 있다는 점이 중요하다. 하나라도 어긋나면 Deployment가 생성되지 않거나 Service가 Pod를 찾지 못한다.
 
 ## kubectl 기본
 
@@ -171,7 +168,7 @@ kubectl get deploy board-api -n board -o yaml # 실제 저장된 전체 정의
 kubectl delete -f board.yaml
 ```
 
-`kubectl apply`는 파일에 적힌 상태로 맞추는 **선언형** 명령이다. 같은 파일을 여러 번 적용해도 결과가 같다. 운영에서는 매니페스트를 Git에 두고 apply하는 방식으로 관리한다(Part 7의 CI/CD로 이어진다).
+`kubectl apply`는 파일에 적힌 상태로 맞추는 선언형 명령이라서 같은 파일을 여러 번 적용해도 결과가 같다. 운영에서는 매니페스트를 Git에 두고 apply하는 방식으로 관리한다(Part 7의 CI/CD로 이어진다).
 
 ## Swarm과 용어 대응
 
@@ -185,21 +182,13 @@ kubectl delete -f board.yaml
 | 스택 (compose 파일) | 매니페스트 묶음 (Helm, Kustomize) |
 | secret | Secret |
 
-## 자주 하는 실수
+## 처음 쓸 때 걸리는 곳
 
-- Deployment `selector`와 템플릿 라벨이 달라 생성 오류.
-- Service 셀렉터 오타로 엔드포인트가 비어 있음 → `kubectl get endpoints <svc>`로 확인한다.
-- Secret이 암호화된 줄 알고 매니페스트를 Git에 그대로 올림.
-- Pod를 직접 만들어 노드 장애 때 다시 살아나지 않음.
-- 네임스페이스를 빼먹고 `kubectl get pods`에서 아무것도 안 보인다고 착각 → `-n` 또는 `-A`.
+Deployment의 `selector`와 템플릿 라벨이 다르면 생성 오류가 난다. Service 셀렉터에 오타가 있으면 엔드포인트가 비는데, `kubectl get endpoints <svc>`로 확인한다. Secret이 암호화된 줄 알고 매니페스트를 Git에 그대로 올리는 것도 위험하다. Pod를 직접 만들면 노드 장애 때 다시 살아나지 않는다. `kubectl get pods`에서 아무것도 안 보이면 네임스페이스를 빼먹은 경우가 많으니 `-n`이나 `-A`를 붙여 본다.
 
-## 정리
+## 만들었으니 운영해야 한다
 
-- 쿠버네티스는 원하는 상태를 선언하고 컨트롤러가 실제 상태를 맞추는 시스템이다.
-- 컨트롤 플레인(API 서버, etcd, 스케줄러, 컨트롤러)과 노드(kubelet, kube-proxy, 런타임)로 나뉘고, EKS는 컨트롤 플레인을 대신 운영한다.
-- Deployment → ReplicaSet → Pod, 그리고 라벨로 Pod를 찾는 Service가 기본 조합이다.
-- Secret은 base64일 뿐이니 저장소와 접근 권한을 따로 관리한다.
-- 다음 글은 배포 운영(롤링 업데이트, 프로브, 리소스, HPA, PDB)이다.
+쿠버네티스는 원하는 상태를 선언하고 컨트롤러가 실제 상태를 맞추는 시스템이다. 컨트롤 플레인(API 서버, etcd, 스케줄러, 컨트롤러)과 노드(kubelet, kube-proxy, 런타임)로 나뉘고, EKS는 컨트롤 플레인을 대신 운영해 준다. 기본 조합은 Deployment, ReplicaSet, Pod에 라벨로 Pod를 찾는 Service이고, Secret은 base64일 뿐이라 저장소와 접근 권한을 따로 관리해야 한다. 배포 운영(롤링 업데이트, 프로브, 리소스, HPA, PDB)을 이어서 다룬다.
 
 ## 참고 자료
 
