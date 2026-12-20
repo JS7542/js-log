@@ -204,9 +204,9 @@ include:
 
 `rules` 없이 두면 모든 브랜치에서 발행과 배포 Job이 돈다. artifacts 대신 cache로 단계 간 전달을 하려는 것, 이미지 태그를 `latest`만 쓰는 것, DinD 때문에 Runner를 privileged로 열어 두고 누구나 쓰게 두는 것도 자주 보이는 실수다. 비밀 변수를 마스킹과 보호 없이 등록하거나 스캔 단계에 `allow_failure: true`를 붙여 검사 실패를 무시하는 것도 마찬가지다.
 
-## 다음은 AWS 접근 방식
+## 남은 문제는 AWS 권한
 
-파이프라인은 `stages`와 Job으로 짜고, 실행 조건은 `rules`, 순서 조정은 `needs`로 한다. 결과물은 artifacts로 넘기고 속도는 cache로 챙기며, 태그는 커밋 해시를 쓴다. 보안 검사는 발행 전에 넣고 실패하면 막는다. 다음 글에서는 이 파이프라인이 AWS와 EKS에 접근하는 방식, 곧 OIDC와 GitOps 배포를 다룬다.
+파이프라인은 `stages`와 Job으로 짜고, 실행 조건은 `rules`, 순서 조정은 `needs`로 한다. 결과물은 artifacts로 넘기고 속도는 cache로 챙기며, 태그는 커밋 해시를 쓴다. 보안 검사는 발행 전에 넣고 실패하면 막는다. 이 파이프라인이 AWS와 EKS에 접근하는 방식, 곧 OIDC와 GitOps 배포가 마지막 퍼즐이다.
 
 ## 참고 자료
 

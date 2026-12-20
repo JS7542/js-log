@@ -181,9 +181,9 @@ kubectl get events -n board --sort-by=.lastTimestamp
 kubectl top pods -n board                  # 실제 사용량 (metrics-server 필요)
 ```
 
-## 다음은 EKS의 ALB Ingress
+## 밖에서 들어오는 길
 
-롤링 업데이트는 `maxSurge`와 `maxUnavailable`로 속도와 가용성을 조절하고 `rollout undo`로 되돌린다. readiness는 트래픽 제외, liveness는 재시작, startup은 느린 기동 보호이고 liveness에는 외부 의존성을 넣지 않는다. requests는 배치 기준, limits는 상한이며 메모리를 넘으면 OOMKilled다. HPA는 requests 대비 지표로 Pod 수를, PDB는 계획된 중단 때 최소 개수를 지킨다. 다음 글은 EKS에서 외부 트래픽을 받는 ALB Ingress다.
+롤링 업데이트는 `maxSurge`와 `maxUnavailable`로 속도와 가용성을 조절하고 `rollout undo`로 되돌린다. readiness는 트래픽 제외, liveness는 재시작, startup은 느린 기동 보호이고 liveness에는 외부 의존성을 넣지 않는다. requests는 배치 기준, limits는 상한이며 메모리를 넘으면 OOMKilled다. HPA는 requests 대비 지표로 Pod 수를, PDB는 계획된 중단 때 최소 개수를 지킨다. EKS에서 외부 트래픽을 받는 ALB Ingress로 넘어간다.
 
 ## 참고 자료
 

@@ -136,7 +136,7 @@ sudo resize2fs /dev/nvme1n1
 
 ## 서버 기초는 여기까지
 
-순서를 한 줄로 줄이면 `lsblk → mkfs → mkdir → mount → fstab(UUID, nofail) → mount -a`다. 볼륨은 AZ에 묶이고, 스냅샷으로 백업하고, 용량은 늘리기만 된다. 서버를 만드는 기초는 여기서 끝나고, 다음 Part는 서버 안에서 쓰는 리눅스 명령어다.
+순서를 한 줄로 줄이면 `lsblk → mkfs → mkdir → mount → fstab(UUID, nofail) → mount -a`다. 볼륨은 AZ에 묶이고, 스냅샷으로 백업하고, 용량은 늘리기만 된다. 서버를 만드는 기초는 여기까지고, 서버 안에서 쓰는 리눅스 명령어가 다음 Part다.
 
 ## 참고 자료
 

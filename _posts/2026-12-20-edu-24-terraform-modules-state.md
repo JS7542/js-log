@@ -141,7 +141,7 @@ moved {
 
 환경(dev/prod)마다 상태 파일 `key`를 분리하고, `.terraform.lock.hcl`은 커밋하되 상태와 `.tfvars`는 커밋하지 않는다. `terraform fmt -check`와 `terraform validate`는 PR 검사에 넣는다. 상태 버킷과 `apply` 권한은 최소 인원에게만 준다. 상태를 읽을 수 있으면 비밀도 읽을 수 있기 때문이다.
 
-## 실수하기 쉬운 곳
+## 협업에서 터지는 곳
 
 외부 모듈 버전을 고정하지 않으면 apply 결과가 어느 날 달라진다. 모듈이 출력하지 않은 값을 밖에서 참조하려다 막히면 모듈에 output을 추가하면 된다. 환경마다 같은 `key`를 쓰면 dev apply가 prod 상태를 덮어쓴다. 상태 버킷의 버전 관리를 안 켜 둔 채 상태 파일을 지우면 복구할 방법이 없다. `force-unlock`은 apply가 실제로 끝났는지 확인한 다음에만 쓴다. 리소스 이름만 바꾸고 `moved` 없이 apply하면 DB가 교체될 수 있다.
 

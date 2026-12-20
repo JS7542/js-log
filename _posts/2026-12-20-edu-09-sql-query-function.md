@@ -194,9 +194,9 @@ Python에서 PyMySQL로 DB를 다룰 때(Part 8)도 이 방식을 그대로 쓴�
 
 `WHERE` 없는 `UPDATE`와 `DELETE`가 가장 위험하다. `= NULL`로 NULL을 비교하는 것, `ONLY_FULL_GROUP_BY` 오류를 모드를 꺼서 넘기는 것(쿼리를 고치는 게 맞다), 트랜잭션 안에 DDL을 넣고 롤백되기를 기대하는 것도 흔한 실수다. 함수를 정의할 때 `DELIMITER`를 안 바꾸면 본문 중간에서 문장이 끊긴다.
 
-## 다음은 백업
+## 데이터를 지키려면
 
-정리하면 DML 네 가지가 기본이고 `UPDATE`와 `DELETE`는 `SELECT`로 대상을 먼저 확인한다. SELECT는 FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT 순서로 실행된다. 트랜잭션은 `START TRANSACTION`에서 `COMMIT`이나 `ROLLBACK`까지이고 DDL은 암묵적으로 커밋된다. 다음 글에서는 백업, 복원, crontab 자동화를 본다.
+정리하면 DML 네 가지가 기본이고 `UPDATE`와 `DELETE`는 `SELECT`로 대상을 먼저 확인한다. SELECT는 FROM, WHERE, GROUP BY, HAVING, SELECT, ORDER BY, LIMIT 순서로 실행된다. 트랜잭션은 `START TRANSACTION`에서 `COMMIT`이나 `ROLLBACK`까지이고 DDL은 암묵적으로 커밋된다. 그다음은 백업, 복원, crontab 자동화다.
 
 ## 참고 자료
 

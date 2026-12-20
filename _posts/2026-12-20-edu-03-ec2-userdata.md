@@ -103,9 +103,9 @@ curl -s -H "X-aws-ec2-metadata-token: $TOKEN" http://169.254.169.254/latest/user
 - 패키지 설치 중에 네트워크가 안 되어 실패하는 경우는 프라이빗 서브넷의 NAT 경로부터 확인한다(앞 글 참고).
 - 이미 떠 있는 인스턴스의 user-data를 바꿔도 재실행되지 않는다. 새로 만들거나 손으로 실행해야 한다.
 
-## 다음은 디스크
+## 이제 디스크
 
-EC2는 AMI, 유형, 네트워크, 보안그룹, 키 페어, 스토리지, IAM 역할, user-data를 조합해서 만든다. 그중 user-data는 cloud-init이 최초 부팅 때 root로 한 번 돌리는 초기화 스크립트이고, 문제가 생기면 `/var/log/cloud-init-output.log`부터 본다. 비밀 값은 넣지 않는다. 다음 글에서는 디스크를 추가로 붙이고 마운트하는 EBS를 본다.
+EC2는 AMI, 유형, 네트워크, 보안그룹, 키 페어, 스토리지, IAM 역할, user-data를 조합해서 만든다. 그중 user-data는 cloud-init이 최초 부팅 때 root로 한 번 돌리는 초기화 스크립트이고, 문제가 생기면 `/var/log/cloud-init-output.log`부터 본다. 비밀 값은 넣지 않는다. 서버에 디스크를 더 붙이는 EBS가 이어지는 주제다.
 
 ## 참고 자료
 

@@ -164,9 +164,9 @@ mysqlbinlog --start-datetime="2026-08-06 03:00:00" \
 
 가장 흔한 건 복원 테스트를 한 번도 안 한 경우다. 백업 파일이 깨져 있거나 함수가 빠진 걸 사고가 나고서야 알게 된다. `--routines`를 빠뜨려 Stored Function이 누락되는 것, crontab에 `%`를 그대로 써서 명령이 잘리는 것, 비밀번호를 명령 줄이나 스크립트에 평문으로 쓰는 것도 비슷한 부류다. 보관 주기 없이 계속 쌓다가 디스크가 가득 차는 일도 있다.
 
-## 다음은 복제
+## 백업 다음은 복제
 
-mysqldump는 논리 백업이고, InnoDB에서는 `--single-transaction`으로 잠금 없이 일관된 백업을 뜬다. 함수와 이벤트까지 받으려면 `--routines --events`를 붙인다. 접속 정보는 `~/.my.cnf`(600)에, 스케줄은 crontab에, 결과는 로그에 남기고, 백업은 서버 밖으로 옮겨서 복원을 주기적으로 시험한다. 다음 글은 복제와 InnoDB Cluster다.
+mysqldump는 논리 백업이고, InnoDB에서는 `--single-transaction`으로 잠금 없이 일관된 백업을 뜬다. 함수와 이벤트까지 받으려면 `--routines --events`를 붙인다. 접속 정보는 `~/.my.cnf`(600)에, 스케줄은 crontab에, 결과는 로그에 남기고, 백업은 서버 밖으로 옮겨서 복원을 주기적으로 시험한다. 복제와 InnoDB Cluster가 그다음 주제다.
 
 ## 참고 자료
 

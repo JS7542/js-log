@@ -195,9 +195,9 @@ DROP TABLE IF EXISTS article;
 
 문자셋을 `utf8`로 만들면 이모지를 저장할 때 `Incorrect string value` 오류가 난다. 금액을 `FLOAT`로 저장하면 합계가 어긋난다. 외래 키 컬럼의 유형(부호, 길이)이 다르면 FK 생성이 실패한다. `'app'@'localhost'`만 만들어 놓고 원격에서 접속하면 거부당한다. `DROP`이나 `TRUNCATE`를 백업 없이 실행하는 것도 조심해야 하는데, 이 부분은 백업을 다루는 글에서 이어서 본다.
 
-## 다음은 DML
+## 테이블을 만들었으니
 
-RDBMS는 테이블, 키, 제약 조건, 트랜잭션으로 데이터 정합성을 지킨다. 유형은 가장 작은 충분한 것으로 고르고, DDL은 `CREATE`, `DESC`나 `SHOW CREATE TABLE`로 확인, `ALTER`로 수정, `DROP`으로 삭제하는 흐름이다. 다음 글에서는 데이터를 넣고 조회하는 SQL(DML)과 Stored Function을 본다.
+RDBMS는 테이블, 키, 제약 조건, 트랜잭션으로 데이터 정합성을 지킨다. 유형은 가장 작은 충분한 것으로 고르고, DDL은 `CREATE`, `DESC`나 `SHOW CREATE TABLE`로 확인, `ALTER`로 수정, `DROP`으로 삭제하는 흐름이다. 데이터를 넣고 조회하는 SQL(DML)과 Stored Function으로 이어진다.
 
 ## 참고 자료
 

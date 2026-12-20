@@ -202,9 +202,9 @@ $ terraform console
 
 `for_each`의 키로 apply 전에는 알 수 없는 값(다른 리소스의 ID 같은)을 쓰면 오류가 난다. 키는 이름이나 AZ처럼 미리 알 수 있는 값으로 만든다. `templatefile`에서는 템플릿의 `${}`와 쉘 스크립트의 `${}`가 충돌하는데, 쉘 변수는 `$${VAR}`로 이스케이프하면 된다.
 
-## 다음은 실제 구성
+## 문법을 익혔으니
 
-입력은 `variable`과 `validation`으로 받고 tfvars나 `TF_VAR_`로 넣는다. 반복은 바뀔 수 있는 목록이면 `for_each`, 켜고 끄는 용도면 `count`를 쓴다. 중첩 블록은 `dynamic`, 데이터 변환은 for 표현식과 내장 함수로 처리한다. 다음 글에서는 이 문법으로 VPC, EC2, ALB, ASG, RDS를 구성한다.
+입력은 `variable`과 `validation`으로 받고 tfvars나 `TF_VAR_`로 넣는다. 반복은 바뀔 수 있는 목록이면 `for_each`, 켜고 끄는 용도면 `count`를 쓴다. 중첩 블록은 `dynamic`, 데이터 변환은 for 표현식과 내장 함수로 처리한다. 이 문법으로 VPC, EC2, ALB, ASG, RDS를 실제로 구성해 보는 게 그다음 단계다.
 
 ## 참고 자료
 

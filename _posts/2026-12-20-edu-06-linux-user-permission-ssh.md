@@ -153,9 +153,9 @@ Host web1
 
 `WARNING: UNPROTECTED PRIVATE KEY FILE!`이 뜨면 개인 키 권한이 너무 넓다는 뜻이라 `chmod 400`으로 해결한다. `Permission denied (publickey)`는 사용자 이름(`ec2-user`와 `ubuntu`)이 틀렸거나 다른 키를 쓴 경우가 많고, `ssh -v`로 보면 단서가 나온다. `Connection timed out`은 보안그룹, NACL, 라우팅 문제다(VPC 글의 점검 순서 참고). 새 사용자에 `authorized_keys`를 넣을 때는 `~/.ssh`가 700, `authorized_keys`가 600이어야 sshd가 받아 준다.
 
-## 다음 글
+## 서버 접속까지
 
-패키지는 `apt`나 `dnf`로 설치하고, 권한은 최소로 주고, SSH는 키 기반으로 쓰면서 개인 키는 `400`, 접속 범위는 좁게 가져간다. 이 서버에 다음 글에서는 Nginx를 올린다.
+패키지는 `apt`나 `dnf`로 설치하고, 권한은 최소로 주고, SSH는 키 기반으로 쓰면서 개인 키는 `400`, 접속 범위는 좁게 가져간다. 이 서버에는 Nginx를 올린다.
 
 ## 참고 자료
 

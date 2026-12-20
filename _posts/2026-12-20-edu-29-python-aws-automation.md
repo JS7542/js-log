@@ -206,13 +206,13 @@ curl -s -X POST localhost:8000/posts -H 'Content-Type: application/json' \
 
 입력 검증은 모델로, 인증·권한은 의존성(`Depends`)으로 나눠 둔다. DB 연결은 위 예시처럼 요청마다 만들고 닫거나 풀을 쓴다. 오류 응답에 내부 예외 메시지나 SQL을 그대로 내보내지 않는다. 접속 로그와 요청 ID를 남겨서 문제를 추적할 수 있게 하고(Part 9), `/docs` 같은 자동 문서는 운영 환경에서 막거나 인증 뒤에 둔다.
 
-## 걸리기 쉬운 곳
+## 코드에서 자주 틀리는 것
 
 `execute`에 f-string으로 값을 넣으면 SQL 인젝션이 되고, `commit()`을 빼면 INSERT가 저장되지 않는다. 연결을 닫지 않으면 `Too many connections`를 만난다. `describe_instances`를 paginator 없이 한 번만 호출하는 것도 흔하다. 코드에 액세스 키를 넣어 Git에 올리지 말고 역할이나 환경 변수를 쓴다. FastAPI에서는 오래 걸리는 동기 작업을 `async def` 안에서 실행하면 서버 전체가 막힌다.
 
-## 다음은 Lambda
+## 서버 없이 돌리기
 
-PyMySQL은 파라미터 바인딩, `commit/rollback`, 연결 종료 세 가지만 지키면 된다. boto3는 자격 증명을 코드에 쓰지 않고, 목록은 paginator로 끝까지 읽고, 권한 오류는 IAM에서 푼다. FastAPI는 모델로 입력을 검증하고 `/health`를 둔다. 이 코드를 서버 없이 실행하는 방법이 다음 글의 Lambda다.
+PyMySQL은 파라미터 바인딩, `commit/rollback`, 연결 종료 세 가지만 지키면 된다. boto3는 자격 증명을 코드에 쓰지 않고, 목록은 paginator로 끝까지 읽고, 권한 오류는 IAM에서 푼다. FastAPI는 모델로 입력을 검증하고 `/health`를 둔다. 이 코드를 서버 없이 실행하는 곳이 Lambda다.
 
 ## 참고 자료
 

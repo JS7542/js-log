@@ -121,9 +121,9 @@ data "aws_iam_policy_document" "board_read" {
 
 버킷 ARN만 쓰고 객체 ARN(`/*`)을 빼면 `GetObject`가 거부된다. `Resource: "*"`와 `Action: "*"`를 편의로 쓰고 그대로 운영까지 가는 경우도 많다. 신뢰 정책과 권한 정책을 헷갈릴 때는 증상으로 나눈다. 역할을 맡지 못하면 신뢰 정책, 맡은 뒤 동작이 막히면 권한 정책이다. `Deny`가 `Allow`보다 이긴다는 걸 잊고 Allow만 계속 추가하면 해결되지 않는다. `PassRole`을 와일드카드로 주는 것도 피하고, 정책에 계정 ID가 박힌 ARN을 쓰면 환경이 바뀔 때 깨지므로 변수로 받는다.
 
-## 다음은 S3, CLI, SSM
+## 정책이 쓰이는 곳
 
-정책은 `Effect, Action, Resource, Condition`(리소스 정책은 `Principal`까지)으로 읽는다. 평가의 기본은 암묵적 거부이고 명시적 거부가 가장 우선하며, SCP와 Boundary는 상한이다. 최소 권한은 좁게 시작해서 오류와 기록을 보며 늘리고, `PassRole`과 IAM 변경 권한은 권한 상승 경로가 되니 가장 먼저 제한한다. 다음 글에서는 S3, AWS CLI, SSM으로 이 정책이 실제로 어떻게 적용되는지 본다.
+정책은 `Effect, Action, Resource, Condition`(리소스 정책은 `Principal`까지)으로 읽는다. 평가의 기본은 암묵적 거부이고 명시적 거부가 가장 우선하며, SCP와 Boundary는 상한이다. 최소 권한은 좁게 시작해서 오류와 기록을 보며 늘리고, `PassRole`과 IAM 변경 권한은 권한 상승 경로가 되니 가장 먼저 제한한다. S3, AWS CLI, SSM에서 이 정책이 실제로 어떻게 적용되는지 확인한다.
 
 ## 참고 자료
 

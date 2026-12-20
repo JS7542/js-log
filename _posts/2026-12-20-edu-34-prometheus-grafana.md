@@ -185,13 +185,13 @@ CloudWatch는 AWS 서비스가 자동으로 보내고 에이전트가 push한다
 
 그래서 둘 중 하나만 고르기보다 용도로 나눠 같이 쓰는 경우가 많다. AWS 리소스 지표와 로그, 알람은 CloudWatch가, 쿠버네티스 워크로드 지표는 Prometheus가 맡는 식이다. Grafana에는 CloudWatch 데이터 소스를 붙여 한 화면에서 볼 수 있다(다음 글).
 
-## 걸리기 쉬운 곳
+## 수집이 이상할 때
 
 저장소 없이 설치하면 파드 재시작 때 지표가 사라진다. ServiceMonitor 라벨이 Prometheus 선택 조건과 안 맞으면 Targets에 아예 안 보인다. 라벨에 사용자 ID나 요청 ID처럼 값의 종류가 무한한 것을 넣으면 시계열이 폭증한다(카디널리티 문제). Counter의 절대값을 그대로 그래프로 그리면 의미를 읽기 어렵고, 그럴 때는 `rate`를 쓴다. 기본 비밀번호 그대로 Grafana를 외부에 공개하거나 모든 지표에 알림을 거는 것도 피한다.
 
-## 다음은 Loki와 대시보드
+## 지표 다음은 로그
 
-Prometheus는 `/metrics`를 pull로 가져와 저장하고 PromQL로 조회한다. kube-prometheus-stack은 Operator, Prometheus, Alertmanager, Grafana, exporter를 한 번에 설치하니 PVC와 비밀 값 관리를 챙긴다. 앱은 ServiceMonitor로 등록하고 알림은 PrometheusRule과 Alertmanager로 보낸다. 다음 글에서는 로그를 수집하는 Loki와 대시보드 구성을 다룬다.
+Prometheus는 `/metrics`를 pull로 가져와 저장하고 PromQL로 조회한다. kube-prometheus-stack은 Operator, Prometheus, Alertmanager, Grafana, exporter를 한 번에 설치하니 PVC와 비밀 값 관리를 챙긴다. 앱은 ServiceMonitor로 등록하고 알림은 PrometheusRule과 Alertmanager로 보낸다. 로그를 수집하는 Loki와 대시보드 구성이 남았다.
 
 ## 참고 자료
 

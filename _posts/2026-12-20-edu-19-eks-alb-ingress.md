@@ -145,9 +145,9 @@ CENTUM 프로젝트에서는 인터넷에 직접 열린 ALB를 두지 않았다.
 
 서브넷 태그가 없으면 ALB가 생성되지 않는다. LBC에 IAM 권한을 연결하지 않으면 `AccessDenied`가 난다. `ingressClassName: alb`를 빠뜨리면 아무 컨트롤러도 Ingress를 처리하지 않는다. `target-type: instance`인데 Service가 ClusterIP면 연결이 안 된다. 헬스 체크 경로가 404를 돌려주면 모든 대상이 unhealthy가 되니 `healthcheck-path`를 앱의 실제 헬스 경로로 맞춘다. 마지막으로 Pod 보안그룹이나 노드 보안그룹이 ALB에서 오는 트래픽을 막고 있는지도 본다.
 
-## 다음은 Pod 권한
+## 남은 건 권한과 확장
 
-Ingress는 L7 규칙이고 LBC가 이걸 보고 ALB를 만든다(Service LoadBalancer는 NLB가 된다). LBC를 설치하려면 IAM 권한 연결과 서브넷 태그가 필수다. EKS에서는 `target-type: ip`로 Pod에 직접 보내는 구성이 일반적이고, 경로 재작성은 앱 처리, NGINX 정규식 재작성, ALB transform 중에서 고르면 된다. 다음 글에서는 Pod에 AWS 권한을 주는 방법(IRSA, Pod Identity)과 노드 자동 확장(Karpenter)을 본다.
+Ingress는 L7 규칙이고 LBC가 이걸 보고 ALB를 만든다(Service LoadBalancer는 NLB가 된다). LBC를 설치하려면 IAM 권한 연결과 서브넷 태그가 필수다. EKS에서는 `target-type: ip`로 Pod에 직접 보내는 구성이 일반적이고, 경로 재작성은 앱 처리, NGINX 정규식 재작성, ALB transform 중에서 고르면 된다. Pod에 AWS 권한을 주는 방법(IRSA, Pod Identity)과 노드 자동 확장(Karpenter)이 남았다.
 
 ## 참고 자료
 

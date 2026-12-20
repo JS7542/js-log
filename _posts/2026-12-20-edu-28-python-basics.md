@@ -201,13 +201,13 @@ logging.info("시작")
 
 `print` 대신 `logging`을 쓰면 수준(INFO, ERROR)으로 거르고 형식을 통일할 수 있다. Lambda에서는 이 출력이 CloudWatch Logs로 들어가 Logs Insights로 검색된다(Part 9).
 
-## 실수하기 쉬운 곳
+## 파이썬에서 자주 걸리는 것
 
 가상 환경을 활성화하지 않고 `pip install`하면 시스템 패키지를 건드린다. `==`와 `is`는 값 비교와 `None` 비교(`is None`)로 나눠 쓴다. 들여쓰기에 탭과 공백이 섞이면 오류가 난다. 파일을 열고 닫지 않아 자원이 새는 경우에는 `with`를 쓰고, 모든 예외를 삼키는 `except:`는 쓰지 않는다.
 
-## 다음은 PyMySQL, boto3, FastAPI
+## 기초 위에 얹을 것들
 
-venv로 환경을 나누고 `requirements.txt`로 재현한다. list, dict, set과 컴프리헨션, 함수·클래스·모듈, 예외 처리와 로깅이 자동화 코드의 기본 어휘다. 다음 글에서 이 기초 위에 PyMySQL, boto3, FastAPI를 올린다.
+venv로 환경을 나누고 `requirements.txt`로 재현한다. list, dict, set과 컴프리헨션, 함수·클래스·모듈, 예외 처리와 로깅이 자동화 코드의 기본 어휘다. 이 기초 위에 PyMySQL, boto3, FastAPI를 얹으면 실제 시스템에 붙일 수 있다.
 
 ## 참고 자료
 

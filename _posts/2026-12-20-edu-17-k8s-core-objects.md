@@ -186,9 +186,9 @@ kubectl delete -f board.yaml
 
 Deployment의 `selector`와 템플릿 라벨이 다르면 생성 오류가 난다. Service 셀렉터에 오타가 있으면 엔드포인트가 비는데, `kubectl get endpoints <svc>`로 확인한다. Secret이 암호화된 줄 알고 매니페스트를 Git에 그대로 올리는 것도 위험하다. Pod를 직접 만들면 노드 장애 때 다시 살아나지 않는다. `kubectl get pods`에서 아무것도 안 보이면 네임스페이스를 빼먹은 경우가 많으니 `-n`이나 `-A`를 붙여 본다.
 
-## 다음은 배포 운영
+## 만들었으니 운영해야 한다
 
-쿠버네티스는 원하는 상태를 선언하고 컨트롤러가 실제 상태를 맞추는 시스템이다. 컨트롤 플레인(API 서버, etcd, 스케줄러, 컨트롤러)과 노드(kubelet, kube-proxy, 런타임)로 나뉘고, EKS는 컨트롤 플레인을 대신 운영해 준다. 기본 조합은 Deployment, ReplicaSet, Pod에 라벨로 Pod를 찾는 Service이고, Secret은 base64일 뿐이라 저장소와 접근 권한을 따로 관리해야 한다. 다음 글은 배포 운영(롤링 업데이트, 프로브, 리소스, HPA, PDB)이다.
+쿠버네티스는 원하는 상태를 선언하고 컨트롤러가 실제 상태를 맞추는 시스템이다. 컨트롤 플레인(API 서버, etcd, 스케줄러, 컨트롤러)과 노드(kubelet, kube-proxy, 런타임)로 나뉘고, EKS는 컨트롤 플레인을 대신 운영해 준다. 기본 조합은 Deployment, ReplicaSet, Pod에 라벨로 Pod를 찾는 Service이고, Secret은 base64일 뿐이라 저장소와 접근 권한을 따로 관리해야 한다. 배포 운영(롤링 업데이트, 프로브, 리소스, HPA, PDB)을 이어서 다룬다.
 
 ## 참고 자료
 
