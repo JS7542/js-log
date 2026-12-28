@@ -2,8 +2,8 @@
 title: "네트워크 접근 제어: 라우팅, 보안그룹, NACL의 역할 나누기"
 description: Public/App/DB 서브넷별 라우팅, VPC Origin으로 공개 ALB 없애기, 보안그룹 참조 방식, NACL을 서브넷 경계로만 쓴 이유, Flow Logs로 차단 확인하기
 series: centum-project
-part: 2
-order: 5
+part: 3
+order: 15
 date: 2026-12-21 00:05:00 +0900
 tags: [네트워크보안, VPC, 보안그룹, NACL, VPCOrigin, FlowLogs]
 ---

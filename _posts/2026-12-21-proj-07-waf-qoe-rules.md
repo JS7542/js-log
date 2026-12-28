@@ -2,8 +2,8 @@
 title: "QoE 수집 경로를 위한 WAF 전용 규칙 8개 설계 (WAF v1.7)"
 description: 정상 시청자가 보내는 품질 데이터가 일반 규칙에 걸리는 문제, 토큰과 이벤트를 나눈 전용 규칙 8개, Terraform 구현 구조, 3겹 스위치와 plan 검증, 켜기 전에 맞춰야 할 것
 series: centum-project
-part: 2
-order: 7
+part: 3
+order: 17
 date: 2026-12-21 00:07:00 +0900
 tags: [WAF, QoE, Terraform, rate-based, 보안설계]
 ---

@@ -2,8 +2,8 @@
 title: "허용된 요청까지 기록하는 보안 로그와 요청 ID 추적 설계"
 description: WAF가 허용한 요청도 남기는 이유, WAF 로그·CloudFront 로그·앱 감사 로그 3종을 요청 ID로 잇는 방법, 민감 헤더 마스킹과 보관 기준
 series: centum-project
-part: 2
-order: 8
+part: 3
+order: 18
 date: 2026-12-21 00:08:00 +0900
 tags: [로그, 요청추적, WAF, CloudFront, 감사로그]
 ---

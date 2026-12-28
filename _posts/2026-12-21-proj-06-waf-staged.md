@@ -2,8 +2,8 @@
 title: "WAF를 Count부터 켠 이유: 단계적 Block 전환 설계"
 description: 관리형 규칙 전체를 Count로 배포하고 로그로 오탐을 본 뒤 하나씩 Block으로 옮기는 4단계, 규칙 12개의 분류, 요청 수 제한 시험 결과와 한계
 series: centum-project
-part: 2
-order: 6
+part: 3
+order: 16
 date: 2026-12-21 00:06:00 +0900
 tags: [WAF, Count, Block, 오탐, 관리형규칙]
 ---
